@@ -192,3 +192,17 @@ h1,h2,h3 { font-family: 'Manrope', sans-serif; }
 .jar-shape { width: 91px; height: 104px; border: 2px solid color-mix(in oklch, var(--primary) 32%, transparent); border-radius: 12px 12px 25px 25px; background: color-mix(in oklch, var(--primary) 6%, var(--card)); position: relative; transform: rotate(-8deg); display: grid; place-items: center; }
 .jar-shape:before { content: ''; position: absolute; top: -11px; left: -2px; width: 91px; height: 18px; background: var(--primary); border-radius: 7px; }
 @media(max-width: 767px) { .data-table th, .data-table td { padding: 12px; } .stat-card { min-height: 132px; padding: 16px; } }
+
+/* Paleta Neriah: valores exactos del manual de marca. */
+:root {
+ --primary: oklch(0.575180 0.048859 327.4134);
+ --secondary: oklch(0.914156 0.016153 328.7868);
+ --background: oklch(0.975663 0.005060 48.6872);
+ --foreground: oklch(0.388695 0.030586 328.2904);
+ --lila: oklch(0.726071 0.034037 332.3243);
+ --secondary-foreground: var(--foreground); --accent: var(--secondary); --accent-foreground: var(--foreground); --border: var(--secondary); --muted-foreground: oklch(0.49 0.028 326); --primary-foreground: oklch(1 0 0); --font-sans: "Nunito Sans", sans-serif;
+}
+@theme inline { --font-sans: "Nunito Sans", sans-serif; }
+h1,h2,h3 { font-family: "Cormorant Garamond", serif; }
+h1 { font-size: 34px !important; }
+h2 { font-size: 21px; }
