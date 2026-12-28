@@ -1,4 +1,4 @@
-import { createFileRoute } from '@tanstack/react-router';
+import { ClientOnly, createFileRoute } from '@tanstack/react-router';
 import { queryOptions, useSuspenseQuery } from '@tanstack/react-query';
 import { z } from 'zod';
 import { getWorkspace } from '@/lib/business.functions';
@@ -15,4 +15,4 @@ export const Route = createFileRoute('/')({
  errorComponent: ({ error, reset }) => <div className="p-10"><h1>No se pudieron cargar tus registros</h1><p>{error instanceof Error ? error.message : "Intenta nuevamente."}</p><button onClick={reset} className="primary-button mt-4">Reintentar</button></div>,
  notFoundComponent: () => <p>Página no encontrada.</p>,
 });
-function Index() { const search = Route.useSearch(); const { data } = useSuspenseQuery(options(search)); return <Workspace data={data} search={search} />; }
+function Index() { const search = Route.useSearch(); const { data } = useSuspenseQuery(options(search)); return <ClientOnly fallback={<div className="min-h-screen bg-background p-10 text-primary">Preparando tu espacio…</div>}><Workspace data={data} search={search} /></ClientOnly>; }
