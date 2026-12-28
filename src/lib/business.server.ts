@@ -14,7 +14,7 @@ export async function readWorkspace(input: { tab: string; page: number; start: s
  const { data: settings, error: settingsError } = await client.from('product_settings').select('*').maybeSingle();
  const { data: report, error: reportError } = await client.rpc('business_report', { start_date: input.start, end_date: input.end });
  if (settingsError || reportError) throw new Error('No se pudieron cargar tus registros. Intenta nuevamente.');
- const table = input.tab === 'clients' ? 'customers' : input.tab === 'purchases' ? 'purchases' : input.tab === 'expenses' ? 'expenses' : 'sales';
+ const table = input.tab === 'clients' ? 'customers' : input.tab === 'expenses' ? 'expenses' : 'sales';
  let query = client.from(table).select('*', { count: 'exact' }).order('created_at', { ascending: false }).order('id');
  if (table !== 'customers') query = query.gte('date', input.start).lte('date', input.end);
  const offset = (input.page - 1) * 10;

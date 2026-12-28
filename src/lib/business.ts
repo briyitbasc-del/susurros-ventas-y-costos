@@ -28,5 +28,5 @@ export function periodDates(period: string, offset = 0) {
   const format = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   return { start: format(start), end: format(end) };
 }
-export type Report = { revenue: number; cost: number; units: number; expenses: number; purchases: number; daily: { date: string; revenue: number }[] };
-export const emptyReport: Report = { revenue: 0, cost: 0, units: 0, expenses: 0, purchases: 0, daily: [] };
+export type Report = { revenue: number; cost: number; units: number; expenses: number; daily: { date: string; revenue: number }[] };
+export const emptyReport: Report = { revenue: 0, cost: 0, units: 0, expenses: 0, daily: [] };
