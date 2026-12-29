@@ -6,4 +6,4 @@
 - [x] Aplicar tonos del manual de marca adjunto.
 - [ ] Confirmar discrepancias de materiales (espera respuesta).
 - [x] Incluir selector entre mantener margen y utilidad en pesos.
-- [ ] Quitar el módulo de compras y conservar solo gastos.
+- [x] Quitar el módulo de compras y conservar solo gastos.
